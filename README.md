@@ -88,6 +88,7 @@ Warm build timings, linker setup, and troubleshooting: `docs/BUILD.md`.
 - `docs/SECURITY-REVIEW.md`: independent review findings and fixes
 - `docs/TEST-PLAN.md`: test matrix
 - `docs/SIZE-REPORT.md`: release size measurements
+- `docs/CODE-SIGNING.md`: Windows SmartScreen and code-signing status
 - `docs/LEGACY-MIGRATION.md`: legacy Sparrow audit/migration matrix
 - `docs/DEPENDENCY-AUDIT.md`: dependency policy and audit
 
