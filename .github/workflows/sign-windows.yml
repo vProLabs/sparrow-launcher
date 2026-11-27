@@ -1,0 +1,47 @@
+name: Sign Windows release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Windows release
+        run: cargo build --release
+      - name: Upload unsigned artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparrow-launcher-windows-unsigned
+          path: target/release/sparrow-launcher.exe
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download unsigned artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sparrow-launcher-windows-unsigned
+          path: artifacts/unsigned
+
+      - name: Submit to SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: default
+          input-artifact-path: artifacts/unsigned/sparrow-launcher.exe
+          output-artifact-path: artifacts/signed/sparrow-launcher.exe
+          wait-for-completion: true
+
+      - name: Upload signed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparrow-launcher-windows-signed
+          path: artifacts/signed/sparrow-launcher.exe
+EOF
