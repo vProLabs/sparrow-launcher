@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sparrow Launcher
+Comment=Lightweight native Minecraft: Java Edition launcher
+Exec=sparrow-launcher
+Icon=sparrow-launcher
+Categories=Game;
+Terminal=false
